@@ -869,8 +869,6 @@ private:
         for (int i=0; i < nsamples; i++)
         {
             float mod = dest[i] * fcfmmax;
-            // synth.asm uses phase in range [1,2) here. It makes a difference because
-            // of the broken range reduction for negative values (BUG_V2_FM_RANGE).
             float t = (1.0f + utof23(cnt) + mod) * fc2pi;
             cnt += freq;
 
